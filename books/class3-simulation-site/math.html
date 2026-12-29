@@ -261,6 +261,13 @@ footer{text-align:center;color:rgba(255,255,255,.85);font-size:14px;margin-top:2
   .controls button{padding:11px 4px}
   .topbar .lt{font-size:18px}
 }
+
+/* ===== QPIN v1: প্রশ্ন স্থির, সমাধান নিচে ===== */
+#boardInner .qpin{width:min(1500px,98%);background:#fff7d6;border:3px solid #f59e0b;border-radius:18px;padding:clamp(8px,1.6dvh,18px) clamp(14px,2.4vmin,34px);text-align:center;font-weight:700;color:#713f12;font-size:clamp(18px,3.4vmin,38px);line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+#boardInner .qpin .qpin-label{display:inline-block;background:#f59e0b;color:#fff;border-radius:99px;padding:.05em .7em;margin-right:.45em;font-size:.82em;vertical-align:middle}
+#boardInner .qpin .big,#boardInner .qpin .eq,#boardInner .qpin .chip,#boardInner .qpin .card{font-size:clamp(17px,3.2vmin,36px)!important;line-height:1.4!important}
+#boardInner .qpin svg{max-height:22dvh!important;max-width:70%!important}
+#boardInner .qpin .chips{width:100%}
 </style>
 <meta name="theme-color" content="#3b1470"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"></head>
 <body>
@@ -582,6 +589,41 @@ $('homeBtn').onclick = ()=>{
   $('home').style.display = 'block';
   window.scrollTo(0,0);
 };
+
+/* ===== QPIN v1: প্রশ্ন স্থির, সমাধান নিচে ===== */
+(function(){
+  var origShowStep = showStep;
+  function boardText(html){
+    var d=document.createElement('div'); d.innerHTML=html.replace(/<br\s*\/?>/gi,' | ');
+    return (d.textContent||'').replace(/\s+/g,' ').trim();
+  }
+  var QRE=/(উদ্দীপক|প্রশ্ন\s*[:：]|কুইজ\s*[০-৯0-9]|নির্ণয় করো|বের করো|প্রকাশ করো|প্রমাণ করো|দেখাও যে|সমাধান করো|কত\?|কয়টি|কোনটি|=\s*\?|\?\s*$|করো\s*$|লেখো\s*$|আঁকো\s*$)/;
+  function isQuestion(step, idx){
+    var t=boardText(step.board);
+    if(QRE.test(t)) return true;
+    if(/বোর্ড ধাঁচের প্রশ্ন/.test(step.caption||'')) return true;
+    if(idx===0 && /(অনুশীলন|বোর্ড|কুইজ|সমস্যা|উদাহরণ|প্রয়োগ)/.test(L().title||'')) return true;
+    return false;
+  }
+  function pinnedQuestion(){
+    var steps=L().steps;
+    if(isQuestion(steps[si],si)) return null;
+    for(var i=si-1;i>=0;i--){ if(isQuestion(steps[i],i)) return steps[i]; }
+    return null;
+  }
+  showStep=function(speak){
+    origShowStep(speak);
+    try{
+      var q=pinnedQuestion(); if(!q) return;
+      var strip=document.createElement('div'); strip.className='qpin'; strip.id='qpinStrip';
+      var label='<span class="qpin-label">📌 প্রশ্ন</span>';
+      if(/<svg/i.test(q.board)){ strip.innerHTML=label+q.board; }
+      else { strip.innerHTML=label; strip.appendChild(document.createTextNode(boardText(q.board))); }
+      var inner=$('boardInner'); inner.insertBefore(strip, inner.firstChild);
+      fitBoard();
+    }catch(e){}
+  };
+})();
 </script>
 <a href="index.html" title="সব বিষয়" style="position:fixed;top:8px;right:8px;z-index:9999;background:rgba(255,255,255,.92);color:#3b1470;text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35)">⌂ সব বিষয়</a></body>
 </html>
