@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বোর্ড প্রশ্ন ২০২৪–২০২৬ — Chowdhury &amp; Hossain Academy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:#fff6e5;color:#2b2118;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 50px}
+header{background:linear-gradient(135deg,#3d1a63,#0e7c7b);color:#fff;text-align:center;padding:38px 18px 30px}
+header h1{font-size:clamp(32px,6.5vmin,64px);line-height:1.2}
+header p{font-size:clamp(17px,3vmin,24px);opacity:.95;margin-top:8px}
+.home{display:inline-block;margin-top:16px;background:#fff;color:#3d1a63;font-weight:800;font-size:clamp(16px,2.8vmin,22px);padding:10px 26px;border-radius:999px;text-decoration:none}
+h2{font-size:clamp(26px,5vmin,44px);color:#3d1a63;margin:38px 0 6px;text-align:center}
+.sub{text-align:center;color:#5c4a33;font-size:clamp(16px,2.8vmin,21px);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border:3px solid #f0dcb2;border-radius:24px;padding:24px 18px;text-align:center}
+.card .ico{font-size:46px}
+.card h3{font-size:clamp(21px,3.4vmin,29px);color:#0e7c7b;margin:6px 0 2px}
+.card p{color:#5c4a33;font-weight:700;font-size:17px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:none;border-radius:999px;font-weight:800;font-size:clamp(16px,2.8vmin,21px);padding:12px 24px}
+.read{background:linear-gradient(135deg,#0e7c7b,#0a5e5d);color:#fff}
+.exam{background:linear-gradient(135deg,#c2185b,#8e0e42);color:#fff}
+.years{display:flex;gap:10px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}
+.years button{background:#fff;border:3px solid #f0dcb2;color:#3d1a63}
+.years button.sel{background:#5b2a86;color:#fff;border-color:#5b2a86}
+/* viewer */
+#viewer{display:none;position:fixed;inset:0;background:#241233;z-index:100;flex-direction:column}
+#viewer.open{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;flex-wrap:wrap}
+.vbar b{font-size:clamp(17px,3vmin,25px);flex:1;min-width:160px}
+.vbar button{background:#fff;color:#3d1a63;padding:9px 20px}
+#timer{background:#c2185b;color:#fff;border-radius:999px;padding:8px 20px;font-weight:800;font-size:clamp(17px,3vmin,24px);display:none}
+.vmain{flex:1;display:flex;min-height:0}
+.vscroll{flex:1;overflow:auto;text-align:center;padding:10px}
+.vscroll img{max-width:100%;border-radius:10px;background:#fff}
+#omr{display:none;width:min(430px,44vw);overflow:auto;background:#fff6e5;padding:16px}
+#omr.open{display:block}
+#omr h3{font-size:24px;color:#3d1a63;text-align:center;margin-bottom:12px}
+.qrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.qrow .qn{width:44px;height:44px;flex:0 0 auto;border-radius:12px;background:#0e7c7b;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.opt{flex:1;background:#fff;border:3px solid #e5cf9f;color:#2b2118;padding:9px 0;font-size:20px}
+.opt.sel{background:#5b2a86;color:#fff;border-color:#5b2a86}
+#submit{width:100%;background:linear-gradient(135deg,#c2185b,#8e0e42);color:#fff;margin-top:14px;padding:16px}
+#result{display:none;background:#d9f5e3;border:3px solid #137333;border-radius:18px;padding:16px;margin-top:14px;font-size:19px;font-weight:700}
+@media(max-width:760px){.vmain{flex-direction:column}#omr{width:100%;max-height:46dvh}}
+footer{text-align:center;color:#5c4a33;padding:30px 18px;font-size:17px}
+</style></head><body>
+<header>
+<h1>📝 বোর্ড প্রশ্ন ২০২৪–২০২৬</h1>
+<p>SSC গণিত — সৃজনশীল ও MCQ, সব বোর্ডের প্রশ্ন এক জায়গায়।<br>ঢুকলেই সাইটেই পড়ো, MCQ-তে সাইটেই পরীক্ষা দাও।</p>
+<a class="home" href="index.html">🏠 হোমপেজে ফিরে যাও</a>
+</header>
+<div class="wrap">
+<h2>✍️ সৃজনশীল প্রশ্ন (CQ)</h2>
+<p class="sub">প্রতি সালের সব বোর্ডের সৃজনশীল প্রশ্ন এক ফাইলে।</p>
+<div class="grid" id="cqGrid"></div>
+<h2>🎯 MCQ প্রশ্ন ও পরীক্ষা</h2>
+<p class="sub">বোর্ড বেছে পড়ো, অথবা টাইমার চালিয়ে ৩০ মিনিটে পরীক্ষা দাও।</p>
+<div class="years" id="years"></div>
+<div class="grid" id="mcqGrid"></div>
+</div>
+<footer><b>Chowdhury &amp; Hossain Academy</b><br>গণিতকে ভয় নয়, বুঝে বুঝে জয়</footer>
+
+<div id="viewer">
+<div class="vbar">
+<b id="vTitle"></b>
+<span id="timer">⏱ ৩০:০০</span>
+<button onclick="zoom(-1)">− ছোট</button>
+<button onclick="zoom(1)">+ বড়</button>
+<button onclick="closeViewer()">✕ বন্ধ করো</button>
+</div>
+<div class="vmain">
+<div class="vscroll" id="vScroll"></div>
+<div id="omr">
+<h3>উত্তরপত্র (OMR)</h3>
+<div id="omrRows"></div>
+<button id="submit" onclick="submitExam()">✅ উত্তর জমা দাও</button>
+<div id="result"></div>
+</div>
+</div>
+</div>
+
+<script>
+const DATA={"cq": [{"title": "সৃজনশীল প্রশ্ন 2024", "sub": "সব বোর্ড একসঙ্গে", "pages": ["board/img/cq-2024-01.jpg", "board/img/cq-2024-02.jpg", "board/img/cq-2024-03.jpg", "board/img/cq-2024-04.jpg", "board/img/cq-2024-05.jpg", "board/img/cq-2024-06.jpg", "board/img/cq-2024-07.jpg", "board/img/cq-2024-08.jpg", "board/img/cq-2024-09.jpg", "board/img/cq-2024-10.jpg", "board/img/cq-2024-11.jpg", "board/img/cq-2024-12.jpg", "board/img/cq-2024-13.jpg", "board/img/cq-2024-14.jpg", "board/img/cq-2024-15.jpg"]}, {"title": "সৃজনশীল প্রশ্ন 2025", "sub": "সব বোর্ড একসঙ্গে", "pages": ["board/img/cq-2025-01.jpg", "board/img/cq-2025-02.jpg", "board/img/cq-2025-03.jpg", "board/img/cq-2025-04.jpg", "board/img/cq-2025-05.jpg", "board/img/cq-2025-06.jpg", "board/img/cq-2025-07.jpg", "board/img/cq-2025-08.jpg", "board/img/cq-2025-09.jpg", "board/img/cq-2025-10.jpg", "board/img/cq-2025-11.jpg", "board/img/cq-2025-12.jpg", "board/img/cq-2025-13.jpg", "board/img/cq-2025-14.jpg", "board/img/cq-2025-15.jpg", "board/img/cq-2025-16.jpg", "board/img/cq-2025-17.jpg", "board/img/cq-2025-18.jpg"]}, {"title": "সৃজনশীল প্রশ্ন 2026", "sub": "সব বোর্ড একসঙ্গে", "pages": ["board/img/cq-2026-1.jpg", "board/img/cq-2026-2.jpg", "board/img/cq-2026-3.jpg", "board/img/cq-2026-4.jpg", "board/img/cq-2026-5.jpg", "board/img/cq-2026-6.jpg", "board/img/cq-2026-7.jpg", "board/img/cq-2026-8.jpg", "board/img/cq-2026-9.jpg"]}], "mcq": [{"title": "ঢাকা বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Dhaka-Board-2024-Math-MCQ-1.jpg", "board/img/Dhaka-Board-2024-Math-MCQ-2.jpg"]}, {"title": "রাজশাহী বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Rajshahi-Board-2024-Math-MCQ-1.jpg", "board/img/Rajshahi-Board-2024-Math-MCQ-2.jpg"]}, {"title": "কুমিল্লা বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Cumilla-Board-2024-Math-MCQ-1.jpg", "board/img/Cumilla-Board-2024-Math-MCQ-2.jpg"]}, {"title": "যশোর বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Jessore-Board-2024-Math-MCQ-1.jpg", "board/img/Jessore-Board-2024-Math-MCQ-2.jpg"]}, {"title": "চট্টগ্রাম বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Chattogram-Board-2024-Math-MCQ-1.jpg", "board/img/Chattogram-Board-2024-Math-MCQ-2.jpg"]}, {"title": "বরিশাল বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Barishal-Board-2024-Math-MCQ-1.jpg", "board/img/Barishal-Board-2024-Math-MCQ-2.jpg"]}, {"title": "সিলেট বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Sylhet-Board-2024-Math-MCQ-1.jpg", "board/img/Sylhet-Board-2024-Math-MCQ-2.jpg"]}, {"title": "দিনাজপুর বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Dinajpur-Board-2024-Math-MCQ-1.jpg", "board/img/Dinajpur-Board-2024-Math-MCQ-2.jpg"]}, {"title": "ময়মনসিংহ বোর্ড 2024", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2024, "pages": ["board/img/Mymensingh-Board-2024-Math-MCQ-1.jpg", "board/img/Mymensingh-Board-2024-Math-MCQ-2.jpg"]}, {"title": "ঢাকা বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Dhaka-Board-2025-Math-MCQ-1.jpg", "board/img/Dhaka-Board-2025-Math-MCQ-2.jpg"]}, {"title": "রাজশাহী বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Rajshahi-Board-2025-Math-MCQ-1.jpg", "board/img/Rajshahi-Board-2025-Math-MCQ-2.jpg"]}, {"title": "কুমিল্লা বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Cumilla-Board-2025-Math-MCQ-1.jpg", "board/img/Cumilla-Board-2025-Math-MCQ-2.jpg"]}, {"title": "যশোর বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Jashore-Board-2025-Math-MCQ-1.jpg", "board/img/Jashore-Board-2025-Math-MCQ-2.jpg"]}, {"title": "চট্টগ্রাম বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Chattogram-Board-2025-Math-MCQ-1.jpg", "board/img/Chattogram-Board-2025-Math-MCQ-2.jpg"]}, {"title": "বরিশাল বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Barishal-Board-2025-Math-MCQ-1.jpg", "board/img/Barishal-Board-2025-Math-MCQ-2.jpg"]}, {"title": "সিলেট বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Sylhet-Board-2025-Math-MCQ-1.jpg", "board/img/Sylhet-Board-2025-Math-MCQ-2.jpg"]}, {"title": "দিনাজপুর বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Dinajpur-Board-2025-Math-MCQ-1.jpg", "board/img/Dinajpur-Board-2025-Math-MCQ-2.jpg"]}, {"title": "ময়মনসিংহ বোর্ড 2025", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2025, "pages": ["board/img/Mymensingh-Board-2025-Math-MCQ-1.jpg", "board/img/Mymensingh-Board-2025-Math-MCQ-2.jpg"]}, {"title": "ঢাকা বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Dhaka-Board-2026-Math-MCQ-1.jpg", "board/img/Dhaka-Board-2026-Math-MCQ-2.jpg"]}, {"title": "রাজশাহী বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Rajshahi-Board-2026-Math-MCQ-1.jpg", "board/img/Rajshahi-Board-2026-Math-MCQ-2.jpg"]}, {"title": "কুমিল্লা বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Cumilla-Board-2026-Math-MCQ-1.jpg", "board/img/Cumilla-Board-2026-Math-MCQ-2.jpg", "board/img/Cumilla-Board-2026-Math-MCQ-3.jpg"]}, {"title": "যশোর বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Jashore-Board-2026-Math-MCQ-1.jpg", "board/img/Jashore-Board-2026-Math-MCQ-2.jpg"]}, {"title": "চট্টগ্রাম বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Chattogram-Board-2026-Math-MCQ-1.jpg", "board/img/Chattogram-Board-2026-Math-MCQ-2.jpg"]}, {"title": "বরিশাল বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Barishal-Board-2026-Math-MCQ-1.jpg", "board/img/Barishal-Board-2026-Math-MCQ-2.jpg", "board/img/Barishal-Board-2026-Math-MCQ-3.jpg"]}, {"title": "সিলেট বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Sylhet-Board-2026-Math-MCQ-1.jpg", "board/img/Sylhet-Board-2026-Math-MCQ-2.jpg", "board/img/Sylhet-Board-2026-Math-MCQ-3.jpg"]}, {"title": "দিনাজপুর বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Dinajpur-Board-2026-Math-MCQ-1.jpg", "board/img/Dinajpur-Board-2026-Math-MCQ-2.jpg"]}, {"title": "ময়মনসিংহ বোর্ড 2026", "sub": "MCQ • ৩০টি প্রশ্ন", "year": 2026, "pages": ["board/img/Mymensingh-Board-2026-Math-MCQ-1.jpg", "board/img/Mymensingh-Board-2026-Math-MCQ-2.jpg", "board/img/Mymensingh-Board-2026-Math-MCQ-3.jpg"]}]};
+const BN='০১২৩৪৫৬৭৮৯', bn=n=>String(n).replace(/\d/g,d=>BN[d]);
+let zoomW=100, timerInt=null, answers={};
+function card(item,examBtn){
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML='<div class="ico">'+(examBtn?'🎯':'✍️')+'</div><h3>'+item.title+'</h3><p>'+item.sub+' • '+bn(item.pages.length)+' পৃষ্ঠা</p>';
+ const b=document.createElement('div');b.className='btns';
+ const r=document.createElement('button');r.className='read';r.textContent='📖 পড়ো';
+ r.onclick=()=>openViewer(item,false);b.appendChild(r);
+ if(examBtn){const e=document.createElement('button');e.className='exam';e.textContent='⏱ পরীক্ষা দাও';
+ e.onclick=()=>openViewer(item,true);b.appendChild(e);}
+ d.appendChild(b);return d;
+}
+DATA.cq.forEach(i=>document.getElementById('cqGrid').appendChild(card(i,false)));
+let curYear=2026;
+function renderMcq(){
+ const g=document.getElementById('mcqGrid');g.innerHTML='';
+ DATA.mcq.filter(i=>i.year===curYear).forEach(i=>g.appendChild(card(i,true)));
+ document.querySelectorAll('#years button').forEach(b=>b.classList.toggle('sel',+b.dataset.y===curYear));
+}
+[2024,2025,2026].forEach(y=>{
+ const b=document.createElement('button');b.textContent=bn(y);b.dataset.y=y;
+ b.onclick=()=>{curYear=y;renderMcq()};document.getElementById('years').appendChild(b);
+});
+renderMcq();
+function openViewer(item,exam){
+ document.getElementById('vTitle').textContent=item.title+(exam?' — পরীক্ষা চলছে':'');
+ const s=document.getElementById('vScroll');s.innerHTML='';zoomW=100;
+ item.pages.forEach(p=>{const img=document.createElement('img');img.src=p;img.loading='lazy';img.style.width='100%';s.appendChild(img);});
+ document.getElementById('viewer').classList.add('open');
+ document.body.style.overflow='hidden';
+ const omr=document.getElementById('omr'),tm=document.getElementById('timer');
+ clearInterval(timerInt);
+ if(exam){
+  omr.classList.add('open');tm.style.display='inline-block';answers={};
+  document.getElementById('result').style.display='none';
+  const rows=document.getElementById('omrRows');rows.innerHTML='';
+  for(let q=1;q<=30;q++){
+   const row=document.createElement('div');row.className='qrow';
+   row.innerHTML='<div class="qn">'+bn(q)+'</div>';
+   ['ক','খ','গ','ঘ'].forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{answers[q]=o;row.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));};
+    row.appendChild(b);
+   });
+   rows.appendChild(row);
+  }
+  let left=30*60;
+  const tick=()=>{tm.textContent='⏱ '+bn(String(Math.floor(left/60)).padStart(2,'0'))+':'+bn(String(left%60).padStart(2,'0'));
+   if(left<=0){clearInterval(timerInt);submitExam();} left--;};
+  tick();timerInt=setInterval(tick,1000);
+ }else{omr.classList.remove('open');tm.style.display='none';}
+}
+function zoom(d){
+ zoomW=Math.min(220,Math.max(50,zoomW+d*25));
+ document.querySelectorAll('#vScroll img').forEach(i=>i.style.width=zoomW+'%');
+}
+function submitExam(){
+ clearInterval(timerInt);
+ const done=Object.keys(answers).length;
+ const list=Object.keys(answers).sort((a,b)=>a-b).map(q=>bn(q)+'. '+answers[q]).join(' &nbsp; ');
+ const r=document.getElementById('result');
+ r.innerHTML='🎉 জমা হয়েছে!<br>তুমি '+bn(done)+'টি প্রশ্নের উত্তর দিয়েছো, বাকি '+bn(30-done)+'টি।<br><br>'+list+'<br><br>এবার শিক্ষকের কাছে উত্তর মিলিয়ে নাও।';
+ r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+function closeViewer(){
+ document.getElementById('viewer').classList.remove('open');
+ document.body.style.overflow='';clearInterval(timerInt);
+}
+</script></body></html>
